@@ -23,7 +23,7 @@ namespace IE3_P1.Controllers
             var students = await _repository.GetAllAsync();
             return Ok(students);
         }
-
+        /*
         [HttpPost]
         public async Task<ActionResult<CreateStudentResponse>> CreateStudent([FromBody] CreateStudentRequest request)
         {
@@ -33,6 +33,7 @@ namespace IE3_P1.Controllers
             var created = await _repository.CreateAsync(request);
             return CreatedAtAction(nameof(GetStudentById), new { id = created.Id }, created);
         }
+        */
 
         [HttpGet("{id}")]
         public async Task<ActionResult<StudentResponse>> GetStudentById(int id)

@@ -113,9 +113,13 @@ namespace IE3_P1.Repositories
 
         public async Task DeleteAsync(int id)
         {
-            var enrollment = await _context.Enrollments.FindAsync(id);
+            var enrollment = await _context.Enrollments
+                .Include(e => e.Subjects)
+                .FirstOrDefaultAsync(e => e.Id == id);
+
             if (enrollment == null) throw new KeyNotFoundException($"Enrollment with Id {id} not found.");
 
+            enrollment.Subjects.Clear();
             _context.Enrollments.Remove(enrollment);
             await _context.SaveChangesAsync();
         }
